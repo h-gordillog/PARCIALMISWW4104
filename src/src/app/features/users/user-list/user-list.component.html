@@ -1,1 +1,57 @@
-<h2>Users List</h2>
+<section>
+	<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+		<div>
+			<h2 class="mb-1">Users</h2>
+			<p class="text-muted mb-0">Browse users with their basic profile information.</p>
+		</div>
+
+		<div class="w-100 w-md-auto" style="max-width: 340px;">
+			<input
+				#filterInput
+				type="text"
+				class="form-control"
+				placeholder="Filter by name, username, role, email or location"
+				[value]="filterTerm"
+				(input)="onFilterChange(filterInput.value)"
+			/>
+		</div>
+	</div>
+
+	<div class="row g-3" *ngIf="filteredUsers.length > 0; else emptyState">
+		<div class="col-12 col-sm-6 col-lg-4" *ngFor="let user of filteredUsers">
+			<article class="card h-100 shadow-sm border-0" data-testid="user-card">
+				<div class="card-body">
+					<div class="d-flex align-items-center mb-3">
+						<img
+							[src]="user.avatarUrl"
+							[alt]="user.name + ' avatar'"
+							class="rounded-circle me-3"
+							width="64"
+							height="64"
+						/>
+						<div>
+							<h5 class="card-title mb-0">{{ user.name }}</h5>
+							<small class="text-muted">&#64;{{ user.username }}</small>
+						</div>
+					</div>
+
+					<p class="mb-2">
+						<strong>Email:</strong>
+						<span class="text-muted">{{ user.email }}</span>
+					</p>
+
+					<div class="d-flex justify-content-between align-items-center">
+						<span class="badge text-capitalize" [ngClass]="getRoleBadgeClass(user.role)">{{ user.role }}</span>
+						<span class="text-muted small">{{ user.location }}</span>
+					</div>
+				</div>
+			</article>
+		</div>
+	</div>
+
+	<ng-template #emptyState>
+		<div class="alert alert-light border mt-3 mb-0" role="alert">
+			No users match your filter.
+		</div>
+	</ng-template>
+</section>
