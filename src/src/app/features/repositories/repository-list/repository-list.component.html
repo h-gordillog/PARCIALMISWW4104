@@ -1,1 +1,47 @@
-<h2>Repositories List</h2>
+<section>
+	<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+		<div>
+			<h2 class="mb-1">Repositories</h2>
+			<p class="text-muted mb-0">Repository catalog with essential information.</p>
+		</div>
+
+		<div class="w-100 w-md-auto" style="max-width: 340px;">
+			<input
+				#filterInput
+				type="text"
+				class="form-control"
+				placeholder="Filter by name, description or language"
+				[value]="filterTerm"
+				(input)="onFilterChange(filterInput.value)"
+			/>
+		</div>
+	</div>
+
+	<div class="row g-3" *ngIf="filteredRepositories.length > 0; else emptyState">
+		<div class="col-12 col-sm-6 col-lg-4" *ngFor="let repository of filteredRepositories">
+			<article class="card h-100 shadow-sm border-0" data-testid="repository-card">
+				<div class="card-body d-flex flex-column">
+					<h5 class="card-title mb-2">{{ repository.name }}</h5>
+					<p class="card-text text-muted mb-3">{{ repository.description }}</p>
+
+					<div class="mt-auto d-flex justify-content-between align-items-center">
+						<span
+							class="badge"
+							data-testid="repository-language-badge"
+							[ngClass]="getLanguageBadgeClass(repository.language)"
+						>
+							{{ repository.language }}
+						</span>
+						<span class="fw-semibold">★ {{ repository.stars }}</span>
+					</div>
+				</div>
+			</article>
+		</div>
+	</div>
+
+	<ng-template #emptyState>
+		<div class="alert alert-light border mt-3 mb-0" role="alert">
+			No repositories available.
+		</div>
+	</ng-template>
+</section>
