@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
+import { Repository } from '../../repositories/models/repository.model';
 import { User } from '../models/user.model';
 
 @Component({
@@ -8,6 +9,7 @@ import { User } from '../models/user.model';
 })
 export class UserDetailComponent {
   @Input() selectedUser: User | null = null;
+  @Input() associatedRepositories: Repository[] = [];
   @Output() closeDetail = new EventEmitter<void>();
 
   onClose(): void {

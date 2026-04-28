@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
+import { Repository } from '../../repositories/models/repository.model';
+import { RepositoriesService } from '../../repositories/services/repositories.service';
 import { User } from '../models/user.model';
 import { UsersService } from '../services/users.service';
 
@@ -9,16 +11,26 @@ import { UsersService } from '../services/users.service';
 })
 export class UserListComponent implements OnInit {
   users: User[] = [];
+  repositories: Repository[] = [];
+  selectedUserRepositories: Repository[] = [];
   filteredUsers: User[] = [];
   selectedUser: User | null = null;
   filterTerm = '';
 
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly repositoriesService: RepositoriesService
+  ) {}
 
   ngOnInit(): void {
     this.usersService.getUsers().subscribe((users: User[]) => {
       this.users = users;
       this.applyFilter();
+    });
+
+    this.repositoriesService.getRepositories().subscribe((repositories: Repository[]) => {
+      this.repositories = repositories;
+      this.updateSelectedUserRepositories();
     });
   }
 
@@ -29,10 +41,12 @@ export class UserListComponent implements OnInit {
 
   openUserDetail(user: User): void {
     this.selectedUser = user;
+    this.updateSelectedUserRepositories();
   }
 
   closeUserDetail(): void {
     this.selectedUser = null;
+    this.selectedUserRepositories = [];
   }
 
   getRoleBadgeClass(role: string): string {
@@ -70,7 +84,17 @@ export class UserListComponent implements OnInit {
     });
 
     if (this.selectedUser && !this.filteredUsers.some((user) => user.id === this.selectedUser?.id)) {
-      this.selectedUser = null;
+      this.closeUserDetail();
     }
+  }
+
+  private updateSelectedUserRepositories(): void {
+    if (!this.selectedUser) {
+      this.selectedUserRepositories = [];
+      return;
+    }
+
+    const associatedRepoIds = new Set(this.selectedUser.repoIds);
+    this.selectedUserRepositories = this.repositories.filter((repository) => associatedRepoIds.has(repository.id));
   }
 }

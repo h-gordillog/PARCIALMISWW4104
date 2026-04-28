@@ -29,6 +29,30 @@
 			<strong>Role:</strong>
 			<span class="badge text-capitalize" [ngClass]="getRoleBadgeClass(selectedUser.role)">{{ selectedUser.role }}</span>
 		</p>
-		<p class="mb-0"><strong>Location:</strong> {{ selectedUser.location }}</p>
+		<p class="mb-3"><strong>Location:</strong> {{ selectedUser.location }}</p>
+
+		<hr class="my-3" />
+		<h6 class="mb-3">Associated Repositories</h6>
+
+		<ul class="list-group list-group-flush" *ngIf="associatedRepositories.length > 0; else noRepositories">
+			<li
+				class="list-group-item px-0 d-flex justify-content-between align-items-center"
+				*ngFor="let repository of associatedRepositories"
+				data-testid="associated-repo-item"
+			>
+				<span>{{ repository.name }}</span>
+				<a
+					class="btn btn-outline-primary btn-sm"
+					data-testid="view-repo-btn"
+					[routerLink]="['/repositories', repository.id]"
+				>
+					View Repo
+				</a>
+			</li>
+		</ul>
+
+		<ng-template #noRepositories>
+			<p class="text-muted mb-0">This user has no associated repositories.</p>
+		</ng-template>
 	</div>
 </div>

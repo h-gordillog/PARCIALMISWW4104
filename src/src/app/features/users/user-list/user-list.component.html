@@ -62,7 +62,11 @@
 		</div>
 
 		<aside class="col-12 col-lg-4" *ngIf="selectedUser" data-testid="user-detail-panel">
-			<app-user-detail [selectedUser]="selectedUser" (closeDetail)="closeUserDetail()"></app-user-detail>
+			<app-user-detail
+				[selectedUser]="selectedUser"
+				[associatedRepositories]="selectedUserRepositories"
+				(closeDetail)="closeUserDetail()"
+			></app-user-detail>
 		</aside>
 	</div>
 

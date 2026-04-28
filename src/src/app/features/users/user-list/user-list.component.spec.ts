@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 
+import { Repository } from '../../repositories/models/repository.model';
+import { RepositoriesService } from '../../repositories/services/repositories.service';
 import { User } from '../models/user.model';
 import { UserDetailComponent } from '../user-detail/user-detail.component';
 import { UsersService } from '../services/users.service';
@@ -10,6 +13,7 @@ describe('UserListComponent', () => {
   let component: UserListComponent;
   let fixture: ComponentFixture<UserListComponent>;
   let usersServiceSpy: jasmine.SpyObj<UsersService>;
+  let repositoriesServiceSpy: jasmine.SpyObj<RepositoriesService>;
 
   const mockUsers: User[] = [
     {
@@ -34,13 +38,40 @@ describe('UserListComponent', () => {
     }
   ];
 
+  const mockRepositories: Repository[] = [
+    {
+      id: 101,
+      name: 'repo-101',
+      description: 'Angular project',
+      language: 'TypeScript',
+      stars: 50,
+      createdAt: '2025-01-01',
+      ownerId: 1
+    },
+    {
+      id: 102,
+      name: 'repo-102',
+      description: 'NestJS API',
+      language: 'TypeScript',
+      stars: 40,
+      createdAt: '2025-01-05',
+      ownerId: 1
+    }
+  ];
+
   beforeEach(async () => {
     usersServiceSpy = jasmine.createSpyObj<UsersService>('UsersService', ['getUsers']);
     usersServiceSpy.getUsers.and.returnValue(of(mockUsers));
+    repositoriesServiceSpy = jasmine.createSpyObj<RepositoriesService>('RepositoriesService', ['getRepositories']);
+    repositoriesServiceSpy.getRepositories.and.returnValue(of(mockRepositories));
 
     await TestBed.configureTestingModule({
+      imports: [RouterTestingModule],
       declarations: [UserListComponent, UserDetailComponent],
-      providers: [{ provide: UsersService, useValue: usersServiceSpy }]
+      providers: [
+        { provide: UsersService, useValue: usersServiceSpy },
+        { provide: RepositoriesService, useValue: repositoriesServiceSpy }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(UserListComponent);
@@ -50,6 +81,7 @@ describe('UserListComponent', () => {
 
   it('should load users on init', () => {
     expect(usersServiceSpy.getUsers).toHaveBeenCalled();
+    expect(repositoriesServiceSpy.getRepositories).toHaveBeenCalled();
     expect(component.filteredUsers.length).toBe(2);
   });
 
@@ -100,5 +132,18 @@ describe('UserListComponent', () => {
 
     expect(component.selectedUser).toBeNull();
     expect(compiled.querySelector('[data-testid="user-detail-panel"]')).toBeNull();
+  });
+
+  it('should render associated repositories with view repo links', () => {
+    component.openUserDetail(mockUsers[0]);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const associatedRepoItems = compiled.querySelectorAll('[data-testid="associated-repo-item"]');
+    const viewRepoButtons = compiled.querySelectorAll('[data-testid="view-repo-btn"]');
+
+    expect(associatedRepoItems.length).toBe(2);
+    expect(associatedRepoItems[0].textContent).toContain('repo-101');
+    expect(viewRepoButtons.length).toBe(2);
   });
 });
