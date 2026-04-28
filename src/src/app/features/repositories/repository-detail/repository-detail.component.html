@@ -1,5 +1,5 @@
 <section *ngIf="repository; else notFound">
-	<a class="btn btn-link px-0 mb-3" routerLink="/repositories">← Back to repositories</a>
+	<a class="btn btn-link px-0 mb-3" routerLink="/repositories">← Volver a repositorios</a>
 
 	<article class="card shadow-sm border-0">
 		<div class="card-body">
@@ -8,19 +8,19 @@
 
 			<div class="row g-3">
 				<div class="col-12 col-md-6">
-					<strong>Language:</strong>
+					<strong>Lenguaje:</strong>
 					<span>{{ repository.language }}</span>
 				</div>
 				<div class="col-12 col-md-6">
-					<strong>Stars:</strong>
+					<strong>Estrellas:</strong>
 					<span>{{ repository.stars }}</span>
 				</div>
 				<div class="col-12 col-md-6">
-					<strong>Created at:</strong>
+					<strong>Creado el:</strong>
 					<span>{{ repository.createdAt }}</span>
 				</div>
 				<div class="col-12 col-md-6">
-					<strong>Owner ID:</strong>
+					<strong>ID del Propietario:</strong>
 					<span>{{ repository.ownerId }}</span>
 				</div>
 			</div>
@@ -30,6 +30,6 @@
 
 <ng-template #notFound>
 	<div class="alert alert-light border" role="alert">
-		Repository not found.
+		Repositorio no encontrado.
 	</div>
 </ng-template>

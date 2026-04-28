@@ -1,8 +1,8 @@
 <section>
 	<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
 		<div>
-			<h2 class="mb-1">Repositories</h2>
-			<p class="text-muted mb-0">Repository catalog with essential information.</p>
+			<h2 class="mb-1">Repositorios</h2>
+			<p class="text-muted mb-0">Catálogo de repositorios con información esencial.</p>
 		</div>
 
 		<div class="w-100 w-md-auto" style="max-width: 340px;">
@@ -10,7 +10,7 @@
 				#filterInput
 				type="text"
 				class="form-control"
-				placeholder="Filter by name, description or language"
+				placeholder="Filtrar por nombre, descripción o lenguaje"
 				[value]="filterTerm"
 				(input)="onFilterChange(filterInput.value)"
 			/>
@@ -41,7 +41,7 @@
 							data-testid="repository-detail-link"
 							[routerLink]="['/repositories', repository.id]"
 						>
-							View Detail
+							Ver Detalle
 						</a>
 					</div>
 				</div>
@@ -51,7 +51,7 @@
 
 	<ng-template #emptyState>
 		<div class="alert alert-light border mt-3 mb-0" role="alert">
-			No repositories available.
+			No hay repositorios disponibles.
 		</div>
 	</ng-template>
 </section>

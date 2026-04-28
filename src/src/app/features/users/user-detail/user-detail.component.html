@@ -1,13 +1,13 @@
 <div class="card shadow-sm border-0" *ngIf="selectedUser" data-testid="user-detail-panel">
 	<div class="card-header bg-white d-flex justify-content-between align-items-center">
-		<h5 class="mb-0">User Detail</h5>
+		<h5 class="mb-0">Detalle de Usuario</h5>
 		<button
 			type="button"
 			class="btn btn-sm btn-outline-secondary"
 			data-testid="close-detail-btn"
 			(click)="onClose()"
 		>
-			Close
+			Cerrar
 		</button>
 	</div>
 	<div class="card-body">
@@ -24,15 +24,15 @@
 		<h5 class="mb-0">{{ selectedUser.name }}</h5>
 		<p class="text-muted mb-3">&#64;{{ selectedUser.username }}</p>
 
-		<p class="mb-2"><strong>Email:</strong> {{ selectedUser.email }}</p>
+		<p class="mb-2"><strong>Correo:</strong> {{ selectedUser.email }}</p>
 		<p class="mb-2">
-			<strong>Role:</strong>
+			<strong>Rol:</strong>
 			<span class="badge text-capitalize" [ngClass]="getRoleBadgeClass(selectedUser.role)">{{ selectedUser.role }}</span>
 		</p>
-		<p class="mb-3"><strong>Location:</strong> {{ selectedUser.location }}</p>
+		<p class="mb-3"><strong>Ubicación:</strong> {{ selectedUser.location }}</p>
 
 		<hr class="my-3" />
-		<h6 class="mb-3">Associated Repositories</h6>
+		<h6 class="mb-3">Repositorios Asociados</h6>
 
 		<ul class="list-group list-group-flush" *ngIf="associatedRepositories.length > 0; else noRepositories">
 			<li
@@ -46,13 +46,13 @@
 					data-testid="view-repo-btn"
 					[routerLink]="['/repositories', repository.id]"
 				>
-					View Repo
+					Ver Repositorio
 				</a>
 			</li>
 		</ul>
 
 		<ng-template #noRepositories>
-			<p class="text-muted mb-0">This user has no associated repositories.</p>
+			<p class="text-muted mb-0">Este usuario no tiene repositorios asociados.</p>
 		</ng-template>
 	</div>
 </div>
