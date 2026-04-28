@@ -43,4 +43,36 @@ describe('RepositoriesService', () => {
     expect(request.request.method).toBe('GET');
     request.flush(mockRepositories);
   });
+
+  it('should return repository by id', () => {
+    const mockRepositories: Repository[] = [
+      {
+        id: 101,
+        name: 'repo-101',
+        description: 'Angular project',
+        language: 'TypeScript',
+        stars: 50,
+        createdAt: '2025-01-01',
+        ownerId: 1
+      },
+      {
+        id: 102,
+        name: 'repo-102',
+        description: 'NestJS API',
+        language: 'TypeScript',
+        stars: 40,
+        createdAt: '2025-01-05',
+        ownerId: 1
+      }
+    ];
+
+    service.getRepositoryById(102).subscribe((repository: Repository | undefined) => {
+      expect(repository?.id).toBe(102);
+      expect(repository?.name).toBe('repo-102');
+    });
+
+    const request = httpTestingController.expectOne(environment.repositoriesApiUrl);
+    expect(request.request.method).toBe('GET');
+    request.flush(mockRepositories);
+  });
 });

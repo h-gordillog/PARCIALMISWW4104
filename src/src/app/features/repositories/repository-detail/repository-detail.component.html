@@ -1,1 +1,35 @@
-<h2>Repository Detail</h2>
+<section *ngIf="repository; else notFound">
+	<a class="btn btn-link px-0 mb-3" routerLink="/repositories">← Back to repositories</a>
+
+	<article class="card shadow-sm border-0">
+		<div class="card-body">
+			<h2 class="card-title mb-1">{{ repository.name }}</h2>
+			<p class="text-muted mb-3">{{ repository.description }}</p>
+
+			<div class="row g-3">
+				<div class="col-12 col-md-6">
+					<strong>Language:</strong>
+					<span>{{ repository.language }}</span>
+				</div>
+				<div class="col-12 col-md-6">
+					<strong>Stars:</strong>
+					<span>{{ repository.stars }}</span>
+				</div>
+				<div class="col-12 col-md-6">
+					<strong>Created at:</strong>
+					<span>{{ repository.createdAt }}</span>
+				</div>
+				<div class="col-12 col-md-6">
+					<strong>Owner ID:</strong>
+					<span>{{ repository.ownerId }}</span>
+				</div>
+			</div>
+		</div>
+	</article>
+</section>
+
+<ng-template #notFound>
+	<div class="alert alert-light border" role="alert">
+		Repository not found.
+	</div>
+</ng-template>

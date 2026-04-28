@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environment';
 import { Repository } from '../models/repository.model';
@@ -13,5 +13,11 @@ export class RepositoriesService {
 
   getRepositories(): Observable<Repository[]> {
     return this.http.get<Repository[]>(environment.repositoriesApiUrl);
+  }
+
+  getRepositoryById(id: number): Observable<Repository | undefined> {
+    return this.getRepositories().pipe(
+      map((repositories: Repository[]) => repositories.find((repository) => repository.id === id))
+    );
   }
 }

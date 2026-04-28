@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 
 import { Repository } from '../models/repository.model';
@@ -36,6 +37,7 @@ describe('RepositoryListComponent', () => {
     repositoriesServiceSpy.getRepositories.and.returnValue(of(mockRepositories));
 
     await TestBed.configureTestingModule({
+      imports: [RouterTestingModule],
       declarations: [RepositoryListComponent],
       providers: [{ provide: RepositoriesService, useValue: repositoriesServiceSpy }]
     }).compileComponents();
@@ -75,5 +77,13 @@ describe('RepositoryListComponent', () => {
 
     expect(badges[0].classList.contains('text-bg-primary')).toBeTrue();
     expect(badges[1].classList.contains('text-bg-warning')).toBeTrue();
+  });
+
+  it('should render a detail route link for each repository', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const links = compiled.querySelectorAll('[data-testid="repository-detail-link"]');
+
+    expect(links.length).toBe(2);
+    expect((links[0] as HTMLAnchorElement).getAttribute('ng-reflect-router-link')).toContain('/repositories,101');
   });
 });
