@@ -10,6 +10,7 @@ import { UsersService } from '../services/users.service';
 export class UserListComponent implements OnInit {
   users: User[] = [];
   filteredUsers: User[] = [];
+  selectedUser: User | null = null;
   filterTerm = '';
 
   constructor(private readonly usersService: UsersService) {}
@@ -24,6 +25,14 @@ export class UserListComponent implements OnInit {
   onFilterChange(value: string): void {
     this.filterTerm = value;
     this.applyFilter();
+  }
+
+  openUserDetail(user: User): void {
+    this.selectedUser = user;
+  }
+
+  closeUserDetail(): void {
+    this.selectedUser = null;
   }
 
   getRoleBadgeClass(role: string): string {
@@ -59,5 +68,9 @@ export class UserListComponent implements OnInit {
 
       return searchableText.includes(term);
     });
+
+    if (this.selectedUser && !this.filteredUsers.some((user) => user.id === this.selectedUser?.id)) {
+      this.selectedUser = null;
+    }
   }
 }

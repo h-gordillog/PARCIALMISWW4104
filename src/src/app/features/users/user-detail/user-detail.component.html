@@ -1,1 +1,34 @@
-<h2>User Detail</h2>
+<div class="card shadow-sm border-0" *ngIf="selectedUser" data-testid="user-detail-panel">
+	<div class="card-header bg-white d-flex justify-content-between align-items-center">
+		<h5 class="mb-0">User Detail</h5>
+		<button
+			type="button"
+			class="btn btn-sm btn-outline-secondary"
+			data-testid="close-detail-btn"
+			(click)="onClose()"
+		>
+			Close
+		</button>
+	</div>
+	<div class="card-body">
+		<div class="text-center mb-3">
+			<img
+				[src]="selectedUser.avatarUrl"
+				[alt]="selectedUser.name + ' avatar'"
+				class="rounded-circle"
+				width="96"
+				height="96"
+			/>
+		</div>
+
+		<h5 class="mb-0">{{ selectedUser.name }}</h5>
+		<p class="text-muted mb-3">&#64;{{ selectedUser.username }}</p>
+
+		<p class="mb-2"><strong>Email:</strong> {{ selectedUser.email }}</p>
+		<p class="mb-2">
+			<strong>Role:</strong>
+			<span class="badge text-capitalize" [ngClass]="getRoleBadgeClass(selectedUser.role)">{{ selectedUser.role }}</span>
+		</p>
+		<p class="mb-0"><strong>Location:</strong> {{ selectedUser.location }}</p>
+	</div>
+</div>
